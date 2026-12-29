@@ -21,6 +21,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          # Re-runs otherwise check out the original (stale) commit and fail to push
+          ref: gh-pages
           persist-credentials: true
           fetch-depth: 0  # Fetch full history for git pull --rebase
 
